@@ -273,7 +273,7 @@ namespace Rynix_Compiler
             }
             else if (IsAtEnd())
             {
-                // epsilon: FOLLOW(DeclList) = EOF
+                // epsilon
                 declList.children.Add(new Node("epsilon"));
                 return declList;
             }
@@ -425,9 +425,7 @@ namespace Rynix_Compiler
             }
             else
             {
-                ReportError(
-                    "Expected '=' or a valid VarDecl follower"
-                );
+                ReportError("Expected '=' or a valid VarDecl follower");
             }
 
             return optInit;
@@ -1109,7 +1107,7 @@ namespace Rynix_Compiler
             return mulRest;
         }
 
-        private Node MulOp()
+        Node MulOp()
         {
             Node mulOp = new Node("MulOp");
 
@@ -1154,43 +1152,35 @@ namespace Rynix_Compiler
             switch (CurrentToken())
             {
                 case Token_Class.IntLiteral:
-                    primaryExpr.children.Add(
-                        match(Token_Class.IntLiteral));
+                    primaryExpr.children.Add(match(Token_Class.IntLiteral));
                     break;
 
                 case Token_Class.FloatLiteral:
-                    primaryExpr.children.Add(
-                        match(Token_Class.FloatLiteral));
+                    primaryExpr.children.Add(match(Token_Class.FloatLiteral));
                     break;
 
                 case Token_Class.StringLiteral:
-                    primaryExpr.children.Add(
-                        match(Token_Class.StringLiteral));
+                    primaryExpr.children.Add(match(Token_Class.StringLiteral));
                     break;
 
                 case Token_Class.CharLiteral:
-                    primaryExpr.children.Add(
-                        match(Token_Class.CharLiteral));
+                    primaryExpr.children.Add(match(Token_Class.CharLiteral));
                     break;
 
                 case Token_Class.KW_TRUE:
-                    primaryExpr.children.Add(
-                        match(Token_Class.KW_TRUE));
+                    primaryExpr.children.Add(match(Token_Class.KW_TRUE));
                     break;
 
                 case Token_Class.KW_FALSE:
-                    primaryExpr.children.Add(
-                        match(Token_Class.KW_FALSE));
+                    primaryExpr.children.Add(match(Token_Class.KW_FALSE));
                     break;
 
                 case Token_Class.KW_NULL:
-                    primaryExpr.children.Add(
-                        match(Token_Class.KW_NULL));
+                    primaryExpr.children.Add(match(Token_Class.KW_NULL));
                     break;
 
                 case Token_Class.Identifier:
-                    primaryExpr.children.Add(
-                        match(Token_Class.Identifier));
+                    primaryExpr.children.Add(match(Token_Class.Identifier));
                     primaryExpr.children.Add(PostfixTail());
                     break;
 
@@ -1199,32 +1189,23 @@ namespace Rynix_Compiler
                     break;
 
                 case Token_Class.KW_NEW:
-                    primaryExpr.children.Add(
-                        match(Token_Class.KW_NEW));
-                    primaryExpr.children.Add(
-                        match(Token_Class.Identifier));
-                    primaryExpr.children.Add(
-                        match(Token_Class.LParen));
+                    primaryExpr.children.Add(match(Token_Class.KW_NEW));
+                    primaryExpr.children.Add(match(Token_Class.Identifier));
+                    primaryExpr.children.Add(match(Token_Class.LParen));
                     primaryExpr.children.Add(OptArgList());
-                    primaryExpr.children.Add(
-                        match(Token_Class.RParen));
+                    primaryExpr.children.Add(match(Token_Class.RParen));
                     break;
 
                 case Token_Class.KW_INPUT:
-                    primaryExpr.children.Add(
-                        match(Token_Class.KW_INPUT));
-                    primaryExpr.children.Add(
-                        match(Token_Class.LParen));
-                    primaryExpr.children.Add(
-                        match(Token_Class.RParen));
+                    primaryExpr.children.Add(match(Token_Class.KW_INPUT));
+                    primaryExpr.children.Add(match(Token_Class.LParen));
+                    primaryExpr.children.Add(match(Token_Class.RParen));
                     break;
 
                 case Token_Class.LParen:
-                    primaryExpr.children.Add(
-                        match(Token_Class.LParen));
+                    primaryExpr.children.Add(match(Token_Class.LParen));
                     primaryExpr.children.Add(Expr());
-                    primaryExpr.children.Add(
-                        match(Token_Class.RParen));
+                    primaryExpr.children.Add(match(Token_Class.RParen));
                     break;
 
                 default:
@@ -1252,10 +1233,9 @@ namespace Rynix_Compiler
         {
             Node postfixTail = new Node("PostfixTail");
 
-            if (IsAny(
-                Token_Class.LParen,
-                Token_Class.LBracket,
-                Token_Class.Dot))
+            if (IsAny(Token_Class.LParen,
+                      Token_Class.LBracket,
+                      Token_Class.Dot))
             {
                 postfixTail.children.Add(PostfixOp());
                 postfixTail.children.Add(PostfixTail());
