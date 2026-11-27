@@ -33,14 +33,16 @@
             listBoxErrors = new ListView();
             txtInputCode = new RichTextBox();
             BtnClear_Click = new Button();
+            parseTree = new TreeView();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // BtnScan_Click
             // 
-            BtnScan_Click.Location = new Point(53, 409);
+            BtnScan_Click.Location = new Point(113, 838);
+            BtnScan_Click.Margin = new Padding(6);
             BtnScan_Click.Name = "BtnScan_Click";
-            BtnScan_Click.Size = new Size(94, 29);
+            BtnScan_Click.Size = new Size(200, 59);
             BtnScan_Click.TabIndex = 0;
             BtnScan_Click.Text = "Scan";
             BtnScan_Click.UseVisualStyleBackColor = true;
@@ -49,51 +51,64 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(405, 12);
+            dataGridView1.Location = new Point(861, 25);
+            dataGridView1.Margin = new Padding(6);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(383, 289);
+            dataGridView1.Size = new Size(814, 592);
             dataGridView1.TabIndex = 1;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // listBoxErrors
             // 
-            listBoxErrors.Location = new Point(405, 307);
+            listBoxErrors.Location = new Point(861, 629);
+            listBoxErrors.Margin = new Padding(6);
             listBoxErrors.Name = "listBoxErrors";
-            listBoxErrors.Size = new Size(383, 131);
+            listBoxErrors.Size = new Size(1051, 264);
             listBoxErrors.TabIndex = 2;
             listBoxErrors.UseCompatibleStateImageBehavior = false;
             listBoxErrors.SelectedIndexChanged += listView1_SelectedIndexChanged;
             // 
             // txtInputCode
             // 
-            txtInputCode.Location = new Point(12, 12);
+            txtInputCode.Location = new Point(26, 25);
+            txtInputCode.Margin = new Padding(6);
             txtInputCode.Name = "txtInputCode";
-            txtInputCode.Size = new Size(375, 381);
+            txtInputCode.Size = new Size(792, 777);
             txtInputCode.TabIndex = 3;
             txtInputCode.Text = "";
             txtInputCode.TextChanged += richTextBox1_TextChanged;
             // 
             // BtnClear_Click
             // 
-            BtnClear_Click.Location = new Point(207, 409);
+            BtnClear_Click.Location = new Point(440, 838);
+            BtnClear_Click.Margin = new Padding(6);
             BtnClear_Click.Name = "BtnClear_Click";
-            BtnClear_Click.Size = new Size(94, 29);
+            BtnClear_Click.Size = new Size(200, 59);
             BtnClear_Click.TabIndex = 4;
             BtnClear_Click.Text = "Clear";
             BtnClear_Click.UseVisualStyleBackColor = true;
             BtnClear_Click.Click += BtnClear_Click_Click;
             // 
+            // parseTree
+            // 
+            parseTree.Location = new Point(1921, 25);
+            parseTree.Name = "parseTree";
+            parseTree.Size = new Size(1140, 872);
+            parseTree.TabIndex = 5;
+            // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(17F, 41F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(3095, 922);
+            Controls.Add(parseTree);
             Controls.Add(BtnClear_Click);
             Controls.Add(txtInputCode);
             Controls.Add(listBoxErrors);
             Controls.Add(dataGridView1);
             Controls.Add(BtnScan_Click);
+            Margin = new Padding(6);
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
@@ -107,5 +122,6 @@
         private ListView listBoxErrors;
         private RichTextBox txtInputCode;
         private Button BtnClear_Click;
+        private TreeView parseTree;
     }
 }

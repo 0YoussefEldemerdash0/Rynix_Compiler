@@ -50,6 +50,20 @@ namespace Rynix_Compiler
 
             rynix_compiler.Start_Compiling(Code);
 
+            Parser parser = new Parser();
+            parser.Start_Parsing(rynix_compiler.Rynix_Scanner.Tokens);
+
+            if (parser.root != null)
+            {
+                parseTree.Nodes.Add(Parser.PrintParseTree(parser.root));
+                parseTree.ExpandAll();
+            }
+
+            foreach (var err in ParseErrors.Error_List)
+            {
+                listBoxErrors.Items.Add(err);
+            }
+
             PrintTokens();
             PrintErrors();
         }
