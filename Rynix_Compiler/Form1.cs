@@ -92,6 +92,7 @@ namespace Rynix_Compiler
             Errors.Error_List.Clear();
             listBoxErrors.Items.Clear();
             txtInputCode.Clear();
+            parseTree.Nodes.Clear();
         }
 
         private void dataGridViewTokens_CellContentClick(object sender, DataGridViewCellEventArgs e)
